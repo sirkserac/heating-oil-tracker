@@ -1,0 +1,237 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Add a heating oil tank",
+        "description": "Track the oil in your tank from burner hours and the occasional dipstick reading. No tank sensor needed.",
+        "data": {
+          "name": "Name",
+          "tank_shape": "Tank shape"
+        }
+      },
+      "dimensions": {
+        "title": "Inner dimensions",
+        "description": "Measure the inside of the tank in centimetres (outside size minus the wall).",
+        "data": {
+          "diameter_cm": "Diameter",
+          "height_cm": "Height",
+          "length_cm": "Length",
+          "width_cm": "Width",
+          "reserve_cm": "Unusable oil at the bottom"
+        },
+        "data_description": {
+          "reserve_cm": "Height of the suction pipe above the bottom. Oil below it does not count as usable."
+        }
+      },
+      "burner": {
+        "title": "Burner",
+        "description": "Capacity of this tank: {capacity} L (dipstick up to {max_depth} cm).",
+        "data": {
+          "burner_source": "Burner data",
+          "burner_entity": "Burner entity",
+          "nozzle_gph": "Nozzle size (optional)",
+          "pump_pressure_bar": "Pump pressure",
+          "initial_rate": "Starting consumption",
+          "calibration_hours": "Burner hours between dips",
+          "initial_dip_cm": "Current dipstick reading (optional)"
+        },
+        "data_description": {
+          "burner_source": "An hours counter from your boiler, or an entity that is on while the burner runs.",
+          "nozzle_gph": "The number stamped on the nozzle, in US gal/h (for example 0.50). For several nozzles that fire together, add them up. Changing it later starts a new calibration from the next dip.",
+          "pump_pressure_bar": "Oil pressure set on the burner pump, from the service report. Nozzles are rated at 100 psi (6.9 bar); the flow rises with the square root of the pressure.",
+          "initial_rate": "Litres per burner hour, used only when no nozzle is filled in. Dipstick readings correct it over time.",
+          "calibration_hours": "After this many burner hours a new dip is asked for. The consumption is calculated over all dips since the calibration started, so it gets more exact with every dip."
+        }
+      }
+    },
+    "error": {
+      "invalid_dimensions": "These dimensions do not form a valid tank.",
+      "reserve_too_high": "Must be lower than the tank height.",
+      "counter_must_be_sensor": "An hours counter must be a sensor.",
+      "on_off_must_not_be_sensor": "Choose an on/off entity (binary sensor, switch or input boolean).",
+      "dip_too_deep": "Deeper than the tank."
+    },
+    "abort": {
+      "already_configured": "This tank is already set up."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Tank settings",
+        "description": "Measure the inside of the tank in centimetres (outside size minus the wall).",
+        "data": {
+          "diameter_cm": "Diameter",
+          "height_cm": "Height",
+          "length_cm": "Length",
+          "width_cm": "Width",
+          "reserve_cm": "Unusable oil at the bottom"
+        },
+        "data_description": {
+          "reserve_cm": "Height of the suction pipe above the bottom. Oil below it does not count as usable."
+        }
+      },
+      "burner": {
+        "title": "Burner",
+        "data": {
+          "burner_source": "Burner data",
+          "burner_entity": "Burner entity",
+          "nozzle_gph": "Nozzle size (optional)",
+          "pump_pressure_bar": "Pump pressure",
+          "calibration_hours": "Burner hours between dips",
+          "price_entities": "Price sources (optional)"
+        },
+        "data_description": {
+          "burner_source": "An hours counter from your boiler, or an entity that is on while the burner runs.",
+          "nozzle_gph": "The number stamped on the nozzle, in US gal/h (for example 0.50). For several nozzles that fire together, add them up. Changing it later starts a new calibration from the next dip.",
+          "pump_pressure_bar": "Oil pressure set on the burner pump, from the service report. Nozzles are rated at 100 psi (6.9 bar); the flow rises with the square root of the pressure.",
+          "calibration_hours": "After this many burner hours a new dip is asked for. The consumption is calculated over all dips since the calibration started, so it gets more exact with every dip.",
+          "price_entities": "Sensors or number helpers with a price per litre, for example a price integration or quotes you type in yourself."
+        }
+      }
+    },
+    "error": {
+      "invalid_dimensions": "These dimensions do not form a valid tank.",
+      "reserve_too_high": "Must be lower than the tank height.",
+      "counter_must_be_sensor": "An hours counter must be a sensor.",
+      "on_off_must_not_be_sensor": "Choose an on/off entity (binary sensor, switch or input boolean).",
+      "dip_too_deep": "Deeper than the tank."
+    }
+  },
+  "selector": {
+    "tank_shape": {
+      "options": {
+        "horizontal_cylinder": "Horizontal cylinder (lying)",
+        "vertical_cylinder": "Vertical cylinder (standing)",
+        "rectangular": "Rectangular"
+      }
+    },
+    "burner_source": {
+      "options": {
+        "hours_counter": "Burner hours counter",
+        "on_off": "On while the burner runs"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "level": {
+        "name": "Oil in tank"
+      },
+      "usable": {
+        "name": "Usable oil"
+      },
+      "fill_level": {
+        "name": "Fill level"
+      },
+      "capacity": {
+        "name": "Capacity"
+      },
+      "oil_used": {
+        "name": "Oil used"
+      },
+      "average_daily_use": {
+        "name": "Average daily use"
+      },
+      "days_remaining": {
+        "name": "Days remaining"
+      },
+      "burner_hours_since_dip": {
+        "name": "Burner hours since dip"
+      },
+      "last_dip": {
+        "name": "Last dip"
+      },
+      "last_calibration": {
+        "name": "Last calibration"
+      },
+      "best_price": {
+        "name": "Best price"
+      },
+      "nozzle_flow": {
+        "name": "Rated nozzle flow"
+      }
+    },
+    "binary_sensor": {
+      "low": {
+        "name": "Oil low"
+      },
+      "dip_due": {
+        "name": "Dip due"
+      },
+      "good_time_to_order": {
+        "name": "Good time to order"
+      }
+    },
+    "number": {
+      "consumption_rate": {
+        "name": "Consumption per burner hour"
+      },
+      "low_threshold": {
+        "name": "Low threshold"
+      },
+      "target_price": {
+        "name": "Target price"
+      },
+      "order_below_percent": {
+        "name": "Order only below fill level"
+      }
+    }
+  },
+  "services": {
+    "record_dip": {
+      "name": "Record a dip",
+      "description": "Records a dipstick reading (or litres from a gauge). After enough burner hours it also recalculates the consumption per burner hour.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Tank",
+          "description": "The tank to update."
+        },
+        "dipstick_cm": {
+          "name": "Dipstick",
+          "description": "Oil depth on the dipstick, in cm. Use this or litres."
+        },
+        "liters": {
+          "name": "Litres",
+          "description": "Litres in the tank, if you read them from a gauge."
+        },
+        "delivered_liters": {
+          "name": "Delivered since previous dip",
+          "description": "Litres delivered since the previous dip, if you did not record the delivery separately."
+        },
+        "restart_calibration": {
+          "name": "Restart calibration",
+          "description": "Start a new calibration from this dip. Use it after a burner service or a nozzle change, when the consumption per burner hour changes."
+        }
+      }
+    },
+    "record_delivery": {
+      "name": "Record a delivery",
+      "description": "Adds delivered litres to the estimate without a dipstick reading.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Tank",
+          "description": "The tank to update."
+        },
+        "liters": {
+          "name": "Litres delivered",
+          "description": "Litres delivered"
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "entry_not_loaded": {
+      "message": "Tank {entry_id} is not loaded."
+    },
+    "dip_too_deep": {
+      "message": "The dipstick reading is deeper than the tank ({max} cm)."
+    },
+    "too_many_liters": {
+      "message": "More litres than the tank can hold ({max} L)."
+    },
+    "reading_required": {
+      "message": "Give a dipstick reading or a number of litres."
+    }
+  }
+}

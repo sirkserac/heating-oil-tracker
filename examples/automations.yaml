@@ -1,0 +1,47 @@
+# Example automations for Heating Oil Tracker.
+# Replace "cellar_tank" with the name of your own tank and "notify.notify"
+# with the notification service you use.
+
+- alias: Heating oil - Dip reminder
+  description: Asks for a dipstick reading when enough burner hours have passed since the last one.
+  triggers:
+    - trigger: state
+      entity_id: binary_sensor.cellar_tank_dip_due
+      to: "on"
+  actions:
+    - action: notify.notify
+      data:
+        title: Time for a dip
+        message: >-
+          The burner ran {{ states('sensor.cellar_tank_burner_hours_since_dip') | float(0) | round(0) }} h
+          since the last reading. Record a dip to keep the level exact.
+
+- alias: Heating oil - Running low
+  description: Warns when the usable oil drops below the low threshold.
+  triggers:
+    - trigger: state
+      entity_id: binary_sensor.cellar_tank_oil_low
+      to: "on"
+  actions:
+    - action: notify.notify
+      data:
+        title: Heating oil is running low
+        message: >-
+          {{ states('sensor.cellar_tank_usable_oil') | float(0) | round(0) }} L usable,
+          about {{ states('sensor.cellar_tank_days_remaining') | float(0) | round(0) }} days left.
+
+- alias: Heating oil - Good time to order
+  description: Reports when the best price is at or below the target and the tank has room.
+  triggers:
+    - trigger: state
+      entity_id: binary_sensor.cellar_tank_good_time_to_order
+      to: "on"
+      for: "01:00:00"
+  actions:
+    - action: notify.notify
+      data:
+        title: Good time to order heating oil
+        message: >-
+          {{ states('sensor.cellar_tank_best_price') }} {{ state_attr('sensor.cellar_tank_best_price', 'unit_of_measurement') }}
+          at {{ state_attr('sensor.cellar_tank_best_price', 'source') }}; the tank is
+          {{ states('sensor.cellar_tank_fill_level') | float(0) | round(0) }} % full.

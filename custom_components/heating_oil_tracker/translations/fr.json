@@ -1,0 +1,237 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Ajouter une cuve à mazout",
+        "description": "Suivez le mazout dans votre cuve grâce aux heures de brûleur et à un relevé à la jauge de temps en temps. Aucun capteur dans la cuve n'est nécessaire.",
+        "data": {
+          "name": "Nom",
+          "tank_shape": "Forme de la cuve"
+        }
+      },
+      "dimensions": {
+        "title": "Dimensions intérieures",
+        "description": "Mesurez l'intérieur de la cuve en centimètres (dimension extérieure moins la paroi).",
+        "data": {
+          "diameter_cm": "Diamètre",
+          "height_cm": "Hauteur",
+          "length_cm": "Longueur",
+          "width_cm": "Largeur",
+          "reserve_cm": "Mazout inutilisable au fond"
+        },
+        "data_description": {
+          "reserve_cm": "Hauteur du tuyau d'aspiration au-dessus du fond. Le mazout en dessous n'est pas compté comme utilisable."
+        }
+      },
+      "burner": {
+        "title": "Brûleur",
+        "description": "Capacité de cette cuve : {capacity} L (jauge jusqu'à {max_depth} cm).",
+        "data": {
+          "burner_source": "Données du brûleur",
+          "burner_entity": "Entité du brûleur",
+          "nozzle_gph": "Taille du gicleur (facultatif)",
+          "pump_pressure_bar": "Pression de la pompe",
+          "initial_rate": "Consommation de départ",
+          "calibration_hours": "Heures de brûleur entre deux relevés",
+          "initial_dip_cm": "Relevé actuel à la jauge (facultatif)"
+        },
+        "data_description": {
+          "burner_source": "Un compteur d'heures de votre chaudière, ou une entité active tant que le brûleur fonctionne.",
+          "nozzle_gph": "Le nombre gravé sur le gicleur, en US gal/h (par exemple 0,50). Pour plusieurs gicleurs qui brûlent ensemble, additionnez-les. Le modifier plus tard lance un nouvel étalonnage à partir du relevé suivant.",
+          "pump_pressure_bar": "Pression d'huile réglée sur la pompe du brûleur, indiquée dans le rapport d'entretien. Les gicleurs sont calibrés à 100 psi (6,9 bar) ; le débit augmente avec la racine carrée de la pression.",
+          "initial_rate": "Litres par heure de brûleur, utilisé seulement si aucun gicleur n'est indiqué. Les relevés à la jauge l'ajustent avec le temps.",
+          "calibration_hours": "Après ce nombre d'heures de brûleur, un nouveau relevé est demandé. La consommation est calculée sur tous les relevés depuis le début de l'étalonnage : elle devient plus précise à chaque relevé."
+        }
+      }
+    },
+    "error": {
+      "invalid_dimensions": "Ces dimensions ne forment pas une cuve valide.",
+      "reserve_too_high": "Doit être inférieur à la hauteur de la cuve.",
+      "counter_must_be_sensor": "Un compteur d'heures doit être un capteur.",
+      "on_off_must_not_be_sensor": "Choisissez une entité marche/arrêt (capteur binaire, interrupteur ou input boolean).",
+      "dip_too_deep": "Plus profond que la cuve."
+    },
+    "abort": {
+      "already_configured": "Cette cuve est déjà configurée."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Réglages de la cuve",
+        "description": "Mesurez l'intérieur de la cuve en centimètres (dimension extérieure moins la paroi).",
+        "data": {
+          "diameter_cm": "Diamètre",
+          "height_cm": "Hauteur",
+          "length_cm": "Longueur",
+          "width_cm": "Largeur",
+          "reserve_cm": "Mazout inutilisable au fond"
+        },
+        "data_description": {
+          "reserve_cm": "Hauteur du tuyau d'aspiration au-dessus du fond. Le mazout en dessous n'est pas compté comme utilisable."
+        }
+      },
+      "burner": {
+        "title": "Brûleur",
+        "data": {
+          "burner_source": "Données du brûleur",
+          "burner_entity": "Entité du brûleur",
+          "nozzle_gph": "Taille du gicleur (facultatif)",
+          "pump_pressure_bar": "Pression de la pompe",
+          "calibration_hours": "Heures de brûleur entre deux relevés",
+          "price_entities": "Sources de prix (facultatif)"
+        },
+        "data_description": {
+          "burner_source": "Un compteur d'heures de votre chaudière, ou une entité active tant que le brûleur fonctionne.",
+          "nozzle_gph": "Le nombre gravé sur le gicleur, en US gal/h (par exemple 0,50). Pour plusieurs gicleurs qui brûlent ensemble, additionnez-les. Le modifier plus tard lance un nouvel étalonnage à partir du relevé suivant.",
+          "pump_pressure_bar": "Pression d'huile réglée sur la pompe du brûleur, indiquée dans le rapport d'entretien. Les gicleurs sont calibrés à 100 psi (6,9 bar) ; le débit augmente avec la racine carrée de la pression.",
+          "calibration_hours": "Après ce nombre d'heures de brûleur, un nouveau relevé est demandé. La consommation est calculée sur tous les relevés depuis le début de l'étalonnage : elle devient plus précise à chaque relevé.",
+          "price_entities": "Capteurs ou entrées numériques avec un prix par litre, par exemple une intégration de prix ou des devis saisis vous-même."
+        }
+      }
+    },
+    "error": {
+      "invalid_dimensions": "Ces dimensions ne forment pas une cuve valide.",
+      "reserve_too_high": "Doit être inférieur à la hauteur de la cuve.",
+      "counter_must_be_sensor": "Un compteur d'heures doit être un capteur.",
+      "on_off_must_not_be_sensor": "Choisissez une entité marche/arrêt (capteur binaire, interrupteur ou input boolean).",
+      "dip_too_deep": "Plus profond que la cuve."
+    }
+  },
+  "selector": {
+    "tank_shape": {
+      "options": {
+        "horizontal_cylinder": "Cylindre horizontal (couché)",
+        "vertical_cylinder": "Cylindre vertical (debout)",
+        "rectangular": "Rectangulaire"
+      }
+    },
+    "burner_source": {
+      "options": {
+        "hours_counter": "Compteur d'heures du brûleur",
+        "on_off": "Actif pendant que le brûleur fonctionne"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "level": {
+        "name": "Mazout dans la cuve"
+      },
+      "usable": {
+        "name": "Mazout utilisable"
+      },
+      "fill_level": {
+        "name": "Niveau de remplissage"
+      },
+      "capacity": {
+        "name": "Capacité"
+      },
+      "oil_used": {
+        "name": "Mazout consommé"
+      },
+      "average_daily_use": {
+        "name": "Consommation moyenne par jour"
+      },
+      "days_remaining": {
+        "name": "Jours restants"
+      },
+      "burner_hours_since_dip": {
+        "name": "Heures de brûleur depuis le relevé"
+      },
+      "last_dip": {
+        "name": "Dernier relevé"
+      },
+      "last_calibration": {
+        "name": "Dernière calibration"
+      },
+      "best_price": {
+        "name": "Meilleur prix"
+      },
+      "nozzle_flow": {
+        "name": "Débit nominal du gicleur"
+      }
+    },
+    "binary_sensor": {
+      "low": {
+        "name": "Mazout presque épuisé"
+      },
+      "dip_due": {
+        "name": "Relevé à faire"
+      },
+      "good_time_to_order": {
+        "name": "Bon moment pour commander"
+      }
+    },
+    "number": {
+      "consumption_rate": {
+        "name": "Consommation par heure de brûleur"
+      },
+      "low_threshold": {
+        "name": "Seuil bas"
+      },
+      "target_price": {
+        "name": "Prix cible"
+      },
+      "order_below_percent": {
+        "name": "Commander seulement sous le niveau"
+      }
+    }
+  },
+  "services": {
+    "record_dip": {
+      "name": "Enregistrer un relevé",
+      "description": "Enregistre un relevé à la jauge (ou des litres d'un indicateur). Après suffisamment d'heures de brûleur, recalcule aussi la consommation par heure.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Cuve",
+          "description": "La cuve à mettre à jour."
+        },
+        "dipstick_cm": {
+          "name": "Jauge",
+          "description": "Hauteur du mazout sur la jauge, en cm. Utilisez ceci ou les litres."
+        },
+        "liters": {
+          "name": "Litres",
+          "description": "Litres dans la cuve, si vous les lisez sur un indicateur."
+        },
+        "delivered_liters": {
+          "name": "Livré depuis le relevé précédent",
+          "description": "Litres livrés depuis le relevé précédent, si la livraison n'a pas été enregistrée séparément."
+        },
+        "restart_calibration": {
+          "name": "Recommencer l'étalonnage",
+          "description": "Commencez un nouvel étalonnage à partir de ce relevé. À utiliser après un entretien du brûleur ou un changement de gicleur, quand la consommation par heure de brûleur change."
+        }
+      }
+    },
+    "record_delivery": {
+      "name": "Enregistrer une livraison",
+      "description": "Ajoute les litres livrés à l'estimation, sans relevé.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Cuve",
+          "description": "La cuve à mettre à jour."
+        },
+        "liters": {
+          "name": "Litres livrés",
+          "description": "Litres livrés"
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "entry_not_loaded": {
+      "message": "La cuve {entry_id} n'est pas chargée."
+    },
+    "dip_too_deep": {
+      "message": "Le relevé est plus profond que la cuve ({max} cm)."
+    },
+    "too_many_liters": {
+      "message": "Plus de litres que la cuve ne peut contenir ({max} L)."
+    },
+    "reading_required": {
+      "message": "Indiquez un relevé ou un nombre de litres."
+    }
+  }
+}

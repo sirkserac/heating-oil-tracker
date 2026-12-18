@@ -1,0 +1,237 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Mazouttank toevoegen",
+        "description": "Volg de mazout in je tank op basis van branderuren en af en toe een peiling met de peilstok. Er is geen sensor in de tank nodig.",
+        "data": {
+          "name": "Naam",
+          "tank_shape": "Vorm van de tank"
+        }
+      },
+      "dimensions": {
+        "title": "Binnenmaten",
+        "description": "Meet de binnenkant van de tank in centimeter (buitenmaat min de wand).",
+        "data": {
+          "diameter_cm": "Diameter",
+          "height_cm": "Hoogte",
+          "length_cm": "Lengte",
+          "width_cm": "Breedte",
+          "reserve_cm": "Onbruikbare mazout onderaan"
+        },
+        "data_description": {
+          "reserve_cm": "Hoogte van de zuigleiding boven de bodem. Mazout daaronder telt niet als bruikbaar."
+        }
+      },
+      "burner": {
+        "title": "Brander",
+        "description": "Inhoud van deze tank: {capacity} L (peilstok tot {max_depth} cm).",
+        "data": {
+          "burner_source": "Gegevens van de brander",
+          "burner_entity": "Entiteit van de brander",
+          "nozzle_gph": "Sproeiermaat (optioneel)",
+          "pump_pressure_bar": "Pompdruk",
+          "initial_rate": "Startverbruik",
+          "calibration_hours": "Branderuren tussen peilingen",
+          "initial_dip_cm": "Huidige peiling (optioneel)"
+        },
+        "data_description": {
+          "burner_source": "Een urenteller van je ketel, of een entiteit die aan staat zolang de brander brandt.",
+          "nozzle_gph": "Het getal dat op de sproeier staat, in US gal/h (bijvoorbeeld 0,50). Bij meerdere sproeiers die samen branden: tel ze op. Pas je dit later aan, dan start een nieuwe kalibratie vanaf de volgende peiling.",
+          "pump_pressure_bar": "Oliedruk die op de branderpomp is ingesteld, staat op het onderhoudsrapport. Sproeiers zijn bepaald bij 100 psi (6,9 bar); het debiet stijgt met de vierkantswortel van de druk.",
+          "initial_rate": "Liter per branderuur, alleen gebruikt als er geen sproeier is ingevuld. Peilingen stellen dit vanzelf bij.",
+          "calibration_hours": "Na zoveel branderuren wordt een nieuwe peiling gevraagd. Het verbruik wordt berekend over alle peilingen sinds de start van de kalibratie, dus het wordt nauwkeuriger met elke peiling."
+        }
+      }
+    },
+    "error": {
+      "invalid_dimensions": "Deze maten vormen geen geldige tank.",
+      "reserve_too_high": "Moet lager zijn dan de hoogte van de tank.",
+      "counter_must_be_sensor": "Een urenteller moet een sensor zijn.",
+      "on_off_must_not_be_sensor": "Kies een aan/uit-entiteit (binaire sensor, schakelaar of input boolean).",
+      "dip_too_deep": "Dieper dan de tank."
+    },
+    "abort": {
+      "already_configured": "Deze tank is al ingesteld."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Instellingen van de tank",
+        "description": "Meet de binnenkant van de tank in centimeter (buitenmaat min de wand).",
+        "data": {
+          "diameter_cm": "Diameter",
+          "height_cm": "Hoogte",
+          "length_cm": "Lengte",
+          "width_cm": "Breedte",
+          "reserve_cm": "Onbruikbare mazout onderaan"
+        },
+        "data_description": {
+          "reserve_cm": "Hoogte van de zuigleiding boven de bodem. Mazout daaronder telt niet als bruikbaar."
+        }
+      },
+      "burner": {
+        "title": "Brander",
+        "data": {
+          "burner_source": "Gegevens van de brander",
+          "burner_entity": "Entiteit van de brander",
+          "nozzle_gph": "Sproeiermaat (optioneel)",
+          "pump_pressure_bar": "Pompdruk",
+          "calibration_hours": "Branderuren tussen peilingen",
+          "price_entities": "Prijsbronnen (optioneel)"
+        },
+        "data_description": {
+          "burner_source": "Een urenteller van je ketel, of een entiteit die aan staat zolang de brander brandt.",
+          "nozzle_gph": "Het getal dat op de sproeier staat, in US gal/h (bijvoorbeeld 0,50). Bij meerdere sproeiers die samen branden: tel ze op. Pas je dit later aan, dan start een nieuwe kalibratie vanaf de volgende peiling.",
+          "pump_pressure_bar": "Oliedruk die op de branderpomp is ingesteld, staat op het onderhoudsrapport. Sproeiers zijn bepaald bij 100 psi (6,9 bar); het debiet stijgt met de vierkantswortel van de druk.",
+          "calibration_hours": "Na zoveel branderuren wordt een nieuwe peiling gevraagd. Het verbruik wordt berekend over alle peilingen sinds de start van de kalibratie, dus het wordt nauwkeuriger met elke peiling.",
+          "price_entities": "Sensoren of getal-helpers met een prijs per liter, bijvoorbeeld een prijsintegratie of offertes die je zelf invult."
+        }
+      }
+    },
+    "error": {
+      "invalid_dimensions": "Deze maten vormen geen geldige tank.",
+      "reserve_too_high": "Moet lager zijn dan de hoogte van de tank.",
+      "counter_must_be_sensor": "Een urenteller moet een sensor zijn.",
+      "on_off_must_not_be_sensor": "Kies een aan/uit-entiteit (binaire sensor, schakelaar of input boolean).",
+      "dip_too_deep": "Dieper dan de tank."
+    }
+  },
+  "selector": {
+    "tank_shape": {
+      "options": {
+        "horizontal_cylinder": "Liggende cilinder",
+        "vertical_cylinder": "Staande cilinder",
+        "rectangular": "Rechthoekig"
+      }
+    },
+    "burner_source": {
+      "options": {
+        "hours_counter": "Urenteller van de brander",
+        "on_off": "Aan zolang de brander brandt"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "level": {
+        "name": "Mazout in tank"
+      },
+      "usable": {
+        "name": "Bruikbare mazout"
+      },
+      "fill_level": {
+        "name": "Vulgraad"
+      },
+      "capacity": {
+        "name": "Inhoud"
+      },
+      "oil_used": {
+        "name": "Verbruikte mazout"
+      },
+      "average_daily_use": {
+        "name": "Gemiddeld verbruik per dag"
+      },
+      "days_remaining": {
+        "name": "Resterende dagen"
+      },
+      "burner_hours_since_dip": {
+        "name": "Branderuren sinds peiling"
+      },
+      "last_dip": {
+        "name": "Laatste peiling"
+      },
+      "last_calibration": {
+        "name": "Laatste kalibratie"
+      },
+      "best_price": {
+        "name": "Beste prijs"
+      },
+      "nozzle_flow": {
+        "name": "Debiet volgens sproeier"
+      }
+    },
+    "binary_sensor": {
+      "low": {
+        "name": "Mazout bijna op"
+      },
+      "dip_due": {
+        "name": "Peiling nodig"
+      },
+      "good_time_to_order": {
+        "name": "Goed moment om te bestellen"
+      }
+    },
+    "number": {
+      "consumption_rate": {
+        "name": "Verbruik per branderuur"
+      },
+      "low_threshold": {
+        "name": "Grens bijna op"
+      },
+      "target_price": {
+        "name": "Doelprijs"
+      },
+      "order_below_percent": {
+        "name": "Bestellen pas onder vulgraad"
+      }
+    }
+  },
+  "services": {
+    "record_dip": {
+      "name": "Peiling registreren",
+      "description": "Registreert een peiling met de peilstok (of liters van een meter). Na genoeg branderuren rekent het ook het verbruik per branderuur opnieuw uit.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Tank",
+          "description": "De tank die je wilt bijwerken."
+        },
+        "dipstick_cm": {
+          "name": "Peilstok",
+          "description": "Hoogte van de mazout op de peilstok, in cm. Gebruik dit of liters."
+        },
+        "liters": {
+          "name": "Liters",
+          "description": "Liters in de tank, als je die van een meter afleest."
+        },
+        "delivered_liters": {
+          "name": "Geleverd sinds vorige peiling",
+          "description": "Liters geleverd sinds de vorige peiling, als je de levering niet apart registreerde."
+        },
+        "restart_calibration": {
+          "name": "Kalibratie opnieuw starten",
+          "description": "Begin een nieuwe kalibratie vanaf deze peiling. Gebruik dit na een onderhoud van de brander of een nieuwe sproeier, wanneer het verbruik per branderuur verandert."
+        }
+      }
+    },
+    "record_delivery": {
+      "name": "Levering registreren",
+      "description": "Telt geleverde liters bij de schatting op, zonder peiling.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Tank",
+          "description": "De tank die je wilt bijwerken."
+        },
+        "liters": {
+          "name": "Geleverde liters",
+          "description": "Geleverde liters"
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "entry_not_loaded": {
+      "message": "Tank {entry_id} is niet geladen."
+    },
+    "dip_too_deep": {
+      "message": "De peiling is dieper dan de tank ({max} cm)."
+    },
+    "too_many_liters": {
+      "message": "Meer liters dan in de tank passen ({max} L)."
+    },
+    "reading_required": {
+      "message": "Geef een peiling of een aantal liters op."
+    }
+  }
+}

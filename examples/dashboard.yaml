@@ -1,0 +1,95 @@
+# Example dashboard view for Heating Oil Tracker.
+# Replace "cellar_tank" with the name of your own tank.
+type: sections
+title: Heating oil
+max_columns: 3
+sections:
+  - type: grid
+    cards:
+      - type: heading
+        heading: Cellar tank
+        icon: mdi:storage-tank
+      - type: gauge
+        entity: sensor.cellar_tank_fill_level
+        name: Fill level
+        needle: true
+        severity: {green: 40, yellow: 20, red: 0}
+        grid_options: {columns: 12, rows: 3}
+      - type: tile
+        entity: sensor.cellar_tank_oil_in_tank
+        name: In tank
+        grid_options: {columns: 6}
+      - type: tile
+        entity: sensor.cellar_tank_usable_oil
+        name: Usable
+        grid_options: {columns: 6}
+      - type: tile
+        entity: sensor.cellar_tank_days_remaining
+        name: Days left
+        grid_options: {columns: 6}
+      - type: tile
+        entity: sensor.cellar_tank_average_daily_use
+        name: Per day
+        grid_options: {columns: 6}
+  - type: grid
+    cards:
+      - type: heading
+        heading: Dipstick & burner
+        icon: mdi:ruler
+      - type: tile
+        entity: sensor.cellar_tank_burner_hours_since_dip
+        name: Since last dip
+        grid_options: {columns: 6}
+      - type: tile
+        entity: binary_sensor.cellar_tank_dip_due
+        name: Dip due
+        grid_options: {columns: 6}
+      - type: tile
+        entity: number.cellar_tank_consumption_per_burner_hour
+        name: Measured
+        grid_options: {columns: 6}
+      - type: tile
+        entity: sensor.cellar_tank_rated_nozzle_flow
+        name: Nozzle rating
+        grid_options: {columns: 6}
+      - type: tile
+        entity: sensor.cellar_tank_last_dip
+        name: Last dip
+        grid_options: {columns: 6}
+      - type: tile
+        entity: binary_sensor.cellar_tank_oil_low
+        name: Oil low
+        grid_options: {columns: 6}
+      - type: button
+        name: Record a dip
+        icon: mdi:ruler
+        show_state: false
+        tap_action:
+          action: navigate
+          navigation_path: /developer-tools/action
+        grid_options: {columns: 12, rows: 1}
+  - type: grid
+    cards:
+      - type: heading
+        heading: Prices
+        icon: mdi:tag-arrow-down
+      - type: tile
+        entity: sensor.cellar_tank_best_price
+        name: Best price
+        grid_options: {columns: 6}
+      - type: tile
+        entity: binary_sensor.cellar_tank_good_time_to_order
+        name: Order now?
+        grid_options: {columns: 6}
+      - type: entities
+        entities:
+          - entity: sensor.heating_oil_price_online
+            name: Online price
+          - entity: input_number.demo_quote_local_supplier
+            name: Local supplier
+          - entity: input_number.demo_quote_second_supplier
+            name: Second supplier
+          - entity: number.cellar_tank_target_price
+            name: Target price
+          - entity: number.cellar_tank_order_only_below_fill_level
+            name: Order below

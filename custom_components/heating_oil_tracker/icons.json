@@ -1,0 +1,33 @@
+{
+  "entity": {
+    "sensor": {
+      "level": {"default": "mdi:storage-tank"},
+      "usable": {"default": "mdi:storage-tank-outline"},
+      "fill_level": {"default": "mdi:gauge"},
+      "capacity": {"default": "mdi:storage-tank"},
+      "oil_used": {"default": "mdi:oil"},
+      "average_daily_use": {"default": "mdi:chart-line"},
+      "days_remaining": {"default": "mdi:calendar-clock"},
+      "burner_hours_since_dip": {"default": "mdi:fire"},
+      "last_dip": {"default": "mdi:ruler"},
+      "last_calibration": {"default": "mdi:tune-variant"},
+      "best_price": {"default": "mdi:tag-arrow-down"},
+      "nozzle_flow": {"default": "mdi:spray"}
+    },
+    "binary_sensor": {
+      "low": {"default": "mdi:oil-level", "state": {"on": "mdi:alert"}},
+      "dip_due": {"default": "mdi:ruler", "state": {"on": "mdi:ruler-square-compass"}},
+      "good_time_to_order": {"default": "mdi:cart-outline", "state": {"on": "mdi:cart-check"}}
+    },
+    "number": {
+      "consumption_rate": {"default": "mdi:fire-circle"},
+      "low_threshold": {"default": "mdi:oil-level"},
+      "target_price": {"default": "mdi:target"},
+      "order_below_percent": {"default": "mdi:percent"}
+    }
+  },
+  "services": {
+    "record_dip": {"service": "mdi:ruler"},
+    "record_delivery": {"service": "mdi:truck-delivery"}
+  }
+}

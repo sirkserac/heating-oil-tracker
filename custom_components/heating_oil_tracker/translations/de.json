@@ -1,0 +1,237 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Heizöltank hinzufügen",
+        "description": "Verfolgen Sie das Öl im Tank anhand der Brennerstunden und gelegentlicher Peilstab-Messungen. Ein Tanksensor ist nicht nötig.",
+        "data": {
+          "name": "Name",
+          "tank_shape": "Tankform"
+        }
+      },
+      "dimensions": {
+        "title": "Innenmaße",
+        "description": "Messen Sie die Innenseite des Tanks in Zentimetern (Außenmaß minus Wand).",
+        "data": {
+          "diameter_cm": "Durchmesser",
+          "height_cm": "Höhe",
+          "length_cm": "Länge",
+          "width_cm": "Breite",
+          "reserve_cm": "Nicht nutzbares Öl am Boden"
+        },
+        "data_description": {
+          "reserve_cm": "Höhe der Saugleitung über dem Boden. Öl darunter zählt nicht als nutzbar."
+        }
+      },
+      "burner": {
+        "title": "Brenner",
+        "description": "Fassungsvermögen dieses Tanks: {capacity} L (Peilstab bis {max_depth} cm).",
+        "data": {
+          "burner_source": "Brennerdaten",
+          "burner_entity": "Brenner-Entität",
+          "nozzle_gph": "Düsengröße (optional)",
+          "pump_pressure_bar": "Pumpendruck",
+          "initial_rate": "Anfangsverbrauch",
+          "calibration_hours": "Brennerstunden zwischen Messungen",
+          "initial_dip_cm": "Aktuelle Peilstab-Messung (optional)"
+        },
+        "data_description": {
+          "burner_source": "Ein Stundenzähler Ihres Kessels oder eine Entität, die eingeschaltet ist, solange der Brenner läuft.",
+          "nozzle_gph": "Die Zahl auf der Düse, in US gal/h (zum Beispiel 0,50). Bei mehreren gleichzeitig brennenden Düsen addieren. Eine spätere Änderung startet ab der nächsten Messung eine neue Kalibrierung.",
+          "pump_pressure_bar": "Am Brenner eingestellter Pumpendruck, steht im Wartungsprotokoll. Düsen sind bei 100 psi (6,9 bar) bemessen; der Durchfluss steigt mit der Quadratwurzel des Drucks.",
+          "initial_rate": "Liter pro Brennerstunde, nur verwendet, wenn keine Düse eingetragen ist. Peilstab-Messungen korrigieren den Wert mit der Zeit.",
+          "calibration_hours": "Nach so vielen Brennerstunden wird eine neue Messung angefordert. Der Verbrauch wird über alle Messungen seit Beginn der Kalibrierung berechnet und wird mit jeder Messung genauer."
+        }
+      }
+    },
+    "error": {
+      "invalid_dimensions": "Diese Maße ergeben keinen gültigen Tank.",
+      "reserve_too_high": "Muss kleiner als die Tankhöhe sein.",
+      "counter_must_be_sensor": "Ein Stundenzähler muss ein Sensor sein.",
+      "on_off_must_not_be_sensor": "Wählen Sie eine Ein/Aus-Entität (Binärsensor, Schalter oder Input Boolean).",
+      "dip_too_deep": "Tiefer als der Tank."
+    },
+    "abort": {
+      "already_configured": "Dieser Tank ist bereits eingerichtet."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Tankeinstellungen",
+        "description": "Messen Sie die Innenseite des Tanks in Zentimetern (Außenmaß minus Wand).",
+        "data": {
+          "diameter_cm": "Durchmesser",
+          "height_cm": "Höhe",
+          "length_cm": "Länge",
+          "width_cm": "Breite",
+          "reserve_cm": "Nicht nutzbares Öl am Boden"
+        },
+        "data_description": {
+          "reserve_cm": "Höhe der Saugleitung über dem Boden. Öl darunter zählt nicht als nutzbar."
+        }
+      },
+      "burner": {
+        "title": "Brenner",
+        "data": {
+          "burner_source": "Brennerdaten",
+          "burner_entity": "Brenner-Entität",
+          "nozzle_gph": "Düsengröße (optional)",
+          "pump_pressure_bar": "Pumpendruck",
+          "calibration_hours": "Brennerstunden zwischen Messungen",
+          "price_entities": "Preisquellen (optional)"
+        },
+        "data_description": {
+          "burner_source": "Ein Stundenzähler Ihres Kessels oder eine Entität, die eingeschaltet ist, solange der Brenner läuft.",
+          "nozzle_gph": "Die Zahl auf der Düse, in US gal/h (zum Beispiel 0,50). Bei mehreren gleichzeitig brennenden Düsen addieren. Eine spätere Änderung startet ab der nächsten Messung eine neue Kalibrierung.",
+          "pump_pressure_bar": "Am Brenner eingestellter Pumpendruck, steht im Wartungsprotokoll. Düsen sind bei 100 psi (6,9 bar) bemessen; der Durchfluss steigt mit der Quadratwurzel des Drucks.",
+          "calibration_hours": "Nach so vielen Brennerstunden wird eine neue Messung angefordert. Der Verbrauch wird über alle Messungen seit Beginn der Kalibrierung berechnet und wird mit jeder Messung genauer.",
+          "price_entities": "Sensoren oder Zahlen-Helfer mit einem Preis pro Liter, z. B. eine Preis-Integration oder selbst eingetragene Angebote."
+        }
+      }
+    },
+    "error": {
+      "invalid_dimensions": "Diese Maße ergeben keinen gültigen Tank.",
+      "reserve_too_high": "Muss kleiner als die Tankhöhe sein.",
+      "counter_must_be_sensor": "Ein Stundenzähler muss ein Sensor sein.",
+      "on_off_must_not_be_sensor": "Wählen Sie eine Ein/Aus-Entität (Binärsensor, Schalter oder Input Boolean).",
+      "dip_too_deep": "Tiefer als der Tank."
+    }
+  },
+  "selector": {
+    "tank_shape": {
+      "options": {
+        "horizontal_cylinder": "Liegender Zylinder",
+        "vertical_cylinder": "Stehender Zylinder",
+        "rectangular": "Rechteckig"
+      }
+    },
+    "burner_source": {
+      "options": {
+        "hours_counter": "Brennerstundenzähler",
+        "on_off": "Ein, solange der Brenner läuft"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "level": {
+        "name": "Öl im Tank"
+      },
+      "usable": {
+        "name": "Nutzbares Öl"
+      },
+      "fill_level": {
+        "name": "Füllstand"
+      },
+      "capacity": {
+        "name": "Fassungsvermögen"
+      },
+      "oil_used": {
+        "name": "Verbrauchtes Öl"
+      },
+      "average_daily_use": {
+        "name": "Durchschnittlicher Tagesverbrauch"
+      },
+      "days_remaining": {
+        "name": "Verbleibende Tage"
+      },
+      "burner_hours_since_dip": {
+        "name": "Brennerstunden seit Messung"
+      },
+      "last_dip": {
+        "name": "Letzte Messung"
+      },
+      "last_calibration": {
+        "name": "Letzte Kalibrierung"
+      },
+      "best_price": {
+        "name": "Bester Preis"
+      },
+      "nozzle_flow": {
+        "name": "Nenndurchfluss der Düse"
+      }
+    },
+    "binary_sensor": {
+      "low": {
+        "name": "Öl knapp"
+      },
+      "dip_due": {
+        "name": "Messung fällig"
+      },
+      "good_time_to_order": {
+        "name": "Guter Zeitpunkt zum Bestellen"
+      }
+    },
+    "number": {
+      "consumption_rate": {
+        "name": "Verbrauch pro Brennerstunde"
+      },
+      "low_threshold": {
+        "name": "Untergrenze"
+      },
+      "target_price": {
+        "name": "Zielpreis"
+      },
+      "order_below_percent": {
+        "name": "Nur unter Füllstand bestellen"
+      }
+    }
+  },
+  "services": {
+    "record_dip": {
+      "name": "Messung erfassen",
+      "description": "Erfasst eine Peilstab-Messung (oder Liter einer Anzeige). Nach genügend Brennerstunden wird auch der Verbrauch pro Brennerstunde neu berechnet.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Tank",
+          "description": "Der zu aktualisierende Tank."
+        },
+        "dipstick_cm": {
+          "name": "Peilstab",
+          "description": "Ölhöhe am Peilstab in cm. Dies oder Liter verwenden."
+        },
+        "liters": {
+          "name": "Liter",
+          "description": "Liter im Tank, wenn Sie sie von einer Anzeige ablesen."
+        },
+        "delivered_liters": {
+          "name": "Geliefert seit letzter Messung",
+          "description": "Seit der letzten Messung gelieferte Liter, falls die Lieferung nicht separat erfasst wurde."
+        },
+        "restart_calibration": {
+          "name": "Kalibrierung neu starten",
+          "description": "Startet eine neue Kalibrierung ab dieser Messung. Nach einer Brennerwartung oder einem Düsenwechsel verwenden, wenn sich der Verbrauch pro Brennerstunde ändert."
+        }
+      }
+    },
+    "record_delivery": {
+      "name": "Lieferung erfassen",
+      "description": "Addiert gelieferte Liter zur Schätzung, ohne Messung.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Tank",
+          "description": "Der zu aktualisierende Tank."
+        },
+        "liters": {
+          "name": "Gelieferte Liter",
+          "description": "Gelieferte Liter"
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "entry_not_loaded": {
+      "message": "Tank {entry_id} ist nicht geladen."
+    },
+    "dip_too_deep": {
+      "message": "Die Messung ist tiefer als der Tank ({max} cm)."
+    },
+    "too_many_liters": {
+      "message": "Mehr Liter, als der Tank fasst ({max} L)."
+    },
+    "reading_required": {
+      "message": "Geben Sie eine Messung oder eine Literzahl an."
+    }
+  }
+}

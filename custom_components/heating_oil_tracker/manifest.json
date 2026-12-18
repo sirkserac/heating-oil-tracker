@@ -1,0 +1,13 @@
+{
+  "domain": "heating_oil_tracker",
+  "name": "Heating Oil Tracker",
+  "codeowners": ["@sirkserac"],
+  "config_flow": true,
+  "dependencies": [],
+  "documentation": "https://github.com/sirkserac/heating-oil-tracker",
+  "integration_type": "device",
+  "iot_class": "calculated",
+  "issue_tracker": "https://github.com/sirkserac/heating-oil-tracker/issues",
+  "requirements": [],
+  "version": "1.0.0"
+}

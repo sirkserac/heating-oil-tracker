@@ -1,0 +1,56 @@
+record_dip:
+  fields:
+    config_entry_id:
+      required: true
+      selector:
+        config_entry:
+          integration: heating_oil_tracker
+    dipstick_cm:
+      example: 42.5
+      selector:
+        number:
+          min: 0
+          max: 2000
+          step: 0.5
+          unit_of_measurement: cm
+          mode: box
+    liters:
+      example: 1250
+      selector:
+        number:
+          min: 0
+          max: 100000
+          step: 1
+          unit_of_measurement: L
+          mode: box
+    delivered_liters:
+      example: 1500
+      default: 0
+      selector:
+        number:
+          min: 0
+          max: 100000
+          step: 1
+          unit_of_measurement: L
+          mode: box
+    restart_calibration:
+      default: false
+      selector:
+        boolean:
+record_delivery:
+  fields:
+    config_entry_id:
+      required: true
+      selector:
+        config_entry:
+          integration: heating_oil_tracker
+    liters:
+      required: true
+      example: 1500
+      selector:
+        number:
+          min: 1
+          max: 100000
+          step: 1
+          unit_of_measurement: L
+          mode: box
